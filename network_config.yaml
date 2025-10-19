@@ -1,0 +1,43 @@
+network:
+  topology:
+    subnets:
+      - name: "dmz"
+        nodes: ["web_server_1", "web_server_2"]
+        services: ["http", "https"]
+        criticality: "medium"
+        security_level: "low"
+      
+      - name: "internal"
+        nodes: ["app_server_1", "app_server_2", "file_server"]
+        services: ["application", "file_sharing"]
+        criticality: "high" 
+        security_level: "medium"
+      
+      - name: "restricted"
+        nodes: ["database_server", "admin_workstation"]
+        services: ["database", "administration"]
+        criticality: "critical"
+        security_level: "high"
+
+environment:
+  max_steps: 50
+  initial_compromised: ["web_server_1"]
+  
+  attack_success_probability: 
+    low_security: 0.7
+    medium_security: 0.5  
+    high_security: 0.3
+  
+  defense_success_probability:
+    monitor: 0.9
+    isolate: 0.8
+    patch: 0.6
+    block: 0.7
+  
+  rewards:
+    successful_defense: 2.0
+    prevented_attack: 1.5
+    critical_asset_protected: 3.0
+    service_disruption: -1.0
+    false_positive: -0.5
+    critical_breach: -5.0
